@@ -1,0 +1,385 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodGuard AI — Know Your Food. Protect Your Health.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6c3760af1c421efd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#15803D',
+        'fresh-mint': '#DCFCE7',
+        'amber-accent': '#F59E0B',
+        'on-amber-accent': '#2A1700',
+        'dark-text': '#172B24',
+        'status-fresh': '#15803D',
+        'on-status-fresh': '#FFFFFF',
+        'status-fresh-bg': '#DCFCE7',
+        'on-status-fresh-bg': '#00210A',
+        'status-warning': '#A76A00',
+        'on-status-warning': '#070707',
+        'status-warning-bg': '#FFEEDE',
+        'on-status-warning-bg': '#2A1700',
+        'status-risk': '#BA1A1A',
+        'on-status-risk': '#FFFFFF',
+        'status-risk-bg': '#FFDAD6',
+        'on-status-risk-bg': '#410002',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCFCE7',
+        'light-on-primary-container': '#00210A',
+        'light-secondary': '#314D3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAEAD6',
+        'light-on-secondary-container': '#042014',
+        'light-surface': '#F9FEF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4FFF6',
+        'light-surface-container': '#EDF2E9',
+        'light-surface-container-high': '#E8F4E5',
+        'light-on-surface': '#172B24',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#DAE6D7',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#005323',
+        'dark-on-primary-container': '#95F8A7',
+        'dark-secondary': '#AFCEBA',
+        'dark-on-secondary': '#1B3628',
+        'dark-secondary-container': '#314D3E',
+        'dark-on-secondary-container': '#CAEAD6',
+        'dark-surface': '#0B1F19',
+        'dark-surface-container-lowest': '#071511',
+        'dark-surface-container-low': '#141E15',
+        'dark-surface-container': '#182620',
+        'dark-surface-container-high': '#20342D',
+        'dark-on-surface': '#DFF6EB',
+        'dark-on-surface-variant': '#B5CCC1',
+        'dark-outline': '#80968C',
+        'dark-outline-variant': '#374B43',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="LandingPage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_with_heart</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">FoodGuard AI</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary">
+        <a href="#home" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Home</a>
+        <a href="#features" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Features</a>
+        <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How It Works</a>
+        <a href="#about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">About</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-gutter-sm">
+        <a href="../dashboard/Dashboard.html" data-design-text-token="label-lg" class="px-gutter-md py-2 rounded-md text-light-on-surface font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Login</a>
+        <a href="../scanner/FoodScanner.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2.5 rounded-md bg-light-primary text-light-on-primary hover:opacity-90 transition-opacity duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Check Food Freshness</span>
+        </a>
+      </div>
+
+      <button type="button" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-light-outline-variant text-light-on-surface">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" hidden class="md:hidden bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+      <a href="#home" class="py-2 font-label text-label-lg text-light-primary">Home</a>
+      <a href="#features" class="py-2 font-label text-label-lg text-light-on-surface-variant">Features</a>
+      <a href="#how-it-works" class="py-2 font-label text-label-lg text-light-on-surface-variant">How It Works</a>
+      <a href="#about" class="py-2 font-label text-label-lg text-light-on-surface-variant">About</a>
+      <div class="pt-gutter-sm border-t border-light-outline-variant flex flex-col gap-gutter-sm">
+        <a href="../dashboard/Dashboard.html" class="w-full text-center py-2.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg">Login to Dashboard</a>
+        <a href="../scanner/FoodScanner.html" class="w-full text-center py-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg">Check Food Freshness</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Section -->
+    <section id="home" class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">auto_awesome</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Smart Food Safety &amp; Shelf-Life Intelligence</span>
+          </div>
+
+          <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Know Your Food. Protect Your Health.
+          </h1>
+
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+            FoodGuard AI helps households, students, restaurants, and food businesses monitor food freshness, estimate remaining shelf life, spot early spoilage risks, and get smart storage recommendations.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="../scanner/FoodScanner.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 active:scale-95 transition-all duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_scanner</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Check Food Freshness</span>
+            </a>
+            <a href="#features" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary-container text-light-on-primary-container hover:bg-light-secondary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Features</span>
+            </a>
+          </div>
+
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant flex items-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">info</span>
+            Predictions are illustrative AI estimates — never a substitute for food safety inspection.
+          </p>
+        </div>
+
+        <!-- Hero Visual with AI Scanning Card -->
+        <div class="lg:col-span-6">
+          <div class="relative bg-light-surface-container-lowest border border-light-outline-variant rounded-xl p-gutter-md shadow-md">
+            <div class="relative overflow-hidden rounded-lg">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6q3AaXhyCDNOfA5j-B4ITLbgg30RTRFkqUbppevfqsbr0-x1UsnwfVXg63kzfgsQSPnK_Y2pFpvLoMGBrHxCsHjsIZV30P-t4HQ4EsLR3ac6M-q3aQPgZgNo_WbT7WeeA_wMuSPU7pNxLaYrZyNEmFsAOgexACl0Wi7TJIlokVtgji95_xBpDDyjsZXj6aHMYuQ5KfUp2pAGAOOSesIImC4MhVELwS_mGl7u2-uIRyuRU6xGlKEY5" alt="Fresh organic produce being analyzed by FoodGuard AI freshness scanner" class="w-full h-72 sm:h-96 object-cover" data-stitch-original-src="4cabd79e10d8cba7===../../images/hero_food_scan.jpg">
+              <div class="absolute bottom-4 left-4 right-4 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-wrap items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm">
+                  <div class="w-10 h-10 rounded-full bg-status-fresh-bg text-on-status-fresh-bg flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+                  </div>
+                  <div>
+                    <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Organic Leafy Greens &amp; Berries</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Est. 4–5 days remaining • Store at 2–4°C</p>
+                  </div>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-status-fresh-bg text-on-status-fresh-bg font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+                  Fresh (Est. 92%)
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="bg-light-surface-container-low border-y border-light-outline-variant py-gutter-xl">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl grid grid-cols-1 sm:grid-cols-3 gap-gutter-lg">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg">
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">32%</p>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Average Waste Reduction</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Target household and kitchen savings by prioritizing items marked Use Soon.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg">
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">140+</p>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Food Profiles Modeled</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Covers produce, dairy, cooked grains, meats, and packaged pantry staples.</p>
+        </div>
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg">
+          <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-primary tabular-nums">3-Tier</p>
+          <p data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface mt-1">Clear Safety Signals</p>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1">Instant Fresh, Use Soon, and High Risk indicators with storage tips.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Key Benefits Section -->
+    <section id="features" class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section">
+      <div class="max-w-2xl mb-gutter-xl">
+        <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Built for smarter kitchens and food teams</h2>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant mt-gutter-sm">
+          Whether you are managing a college dorm fridge, a family pantry, or a neighborhood café, FoodGuard AI turns guesswork into clear daily actions.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+          <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">photo_camera</span>
+          </div>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">AI Freshness Scanner</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Upload or capture food photos with purchase date and storage context to estimate freshness and spot spoilage cues.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+          <div class="w-11 h-11 rounded-md bg-status-warning-bg text-status-warning flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">timeline</span>
+          </div>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Shelf-Life Prediction</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Model remaining days based on temperature, refrigerator vs. freezer storage, packaging, and current condition.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+          <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">inventory_2</span>
+          </div>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Smart Inventory &amp; Alerts</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Track every item in one searchable catalog with automatic reminders before ingredients approach expiry.</p>
+        </article>
+
+        <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-sm h-full">
+          <div class="w-11 h-11 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">smart_toy</span>
+          </div>
+          <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">FoodGuard AI Assistant</h3>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Ask plain-English questions about cooked rice storage, vegetable crispers, or which items to use first.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="bg-light-surface-container-low border-t border-light-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">How FoodGuard AI works in 3 steps</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant mt-gutter-sm">Simple enough for a first-time user, structured enough for small food teams.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">1</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Capture or log your food</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Snap a photo or enter food category, purchase date, and where it is stored.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">2</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Review AI freshness estimate</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Get an estimated remaining shelf-life window, confidence indicator, and spoilage warning signs to check.</p>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-primary text-light-on-primary font-label text-label-lg">3</span>
+            <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Store smarter &amp; waste less</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Save items to your inventory, receive timely Use Soon alerts, and ask the AI Assistant for safe storage tips.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About / Audience CTA -->
+    <section id="about" class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-section">
+      <div class="bg-light-primary text-light-on-primary rounded-xl p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="max-w-2xl">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg">Ready to monitor your kitchen with confidence?</h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg mt-gutter-sm">Designed for college students, families, grocery stores, restaurants, and small food businesses.</p>
+        </div>
+        <div class="flex flex-wrap gap-gutter-md">
+          <a href="../dashboard/Dashboard.html" class="px-gutter-lg py-3 rounded-md bg-light-surface-container-lowest text-light-on-surface font-label text-label-lg hover:bg-light-primary-container transition-colors duration-state-change">Open Dashboard</a>
+          <a href="../scanner/FoodScanner.html" class="px-gutter-lg py-3 rounded-md bg-amber-accent text-on-amber-accent font-label text-label-lg hover:opacity-95 transition-opacity duration-state-change">Try Food Scanner</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant py-gutter-xl">
+    <div class="max-w-7xl mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+      <div>
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">shield_with_heart</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">FoodGuard AI</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1 max-w-md">
+          Safety, Security &amp; Smart Systems for Future. Demo predictions are illustrative and do not replace official food safety guidance.
+        </p>
+      </div>
+      <div class="flex flex-wrap gap-gutter-lg text-body-sm text-light-on-surface-variant">
+        <a href="../dashboard/Dashboard.html" class="hover:text-light-primary">Dashboard</a>
+        <a href="../scanner/FoodScanner.html" class="hover:text-light-primary">Food Scanner</a>
+        <a href="../shelf-life/ShelfLifePrediction.html" class="hover:text-light-primary">Shelf-Life</a>
+        <a href="../inventory/FoodInventory.html" class="hover:text-light-primary">Inventory</a>
+        <a href="mailto:hello@foodguard.ai" class="hover:text-light-primary">hello@foodguard.ai</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('mobileMenuBtn');
+    const menu = document.getElementById('mobileMenu');
+    if (btn && menu) {
+      btn.addEventListener('click', () => {
+        const isHidden = menu.hasAttribute('hidden');
+        if (isHidden) {
+          menu.removeAttribute('hidden');
+          btn.setAttribute('aria-expanded', 'true');
+        } else {
+          menu.setAttribute('hidden', '');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>

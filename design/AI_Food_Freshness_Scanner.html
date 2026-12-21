@@ -1,0 +1,454 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Food Freshness Scanner — FoodGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6c3760af1c421efd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#15803D',
+        'fresh-mint': '#DCFCE7',
+        'amber-accent': '#F59E0B',
+        'on-amber-accent': '#2A1700',
+        'dark-text': '#172B24',
+        'status-fresh': '#15803D',
+        'on-status-fresh': '#FFFFFF',
+        'status-fresh-bg': '#DCFCE7',
+        'on-status-fresh-bg': '#00210A',
+        'status-warning': '#A76A00',
+        'on-status-warning': '#070707',
+        'status-warning-bg': '#FFEEDE',
+        'on-status-warning-bg': '#2A1700',
+        'status-risk': '#BA1A1A',
+        'on-status-risk': '#FFFFFF',
+        'status-risk-bg': '#FFDAD6',
+        'on-status-risk-bg': '#410002',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCFCE7',
+        'light-on-primary-container': '#00210A',
+        'light-secondary': '#314D3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAEAD6',
+        'light-on-secondary-container': '#042014',
+        'light-surface': '#F9FEF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4FFF6',
+        'light-surface-container': '#EDF2E9',
+        'light-surface-container-high': '#E8F4E5',
+        'light-on-surface': '#172B24',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#DAE6D7',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#005323',
+        'dark-on-primary-container': '#95F8A7',
+        'dark-secondary': '#AFCEBA',
+        'dark-on-secondary': '#1B3628',
+        'dark-secondary-container': '#314D3E',
+        'dark-on-secondary-container': '#CAEAD6',
+        'dark-surface': '#0B1F19',
+        'dark-surface-container-lowest': '#071511',
+        'dark-surface-container-low': '#141E15',
+        'dark-surface-container': '#182620',
+        'dark-surface-container-high': '#20342D',
+        'dark-on-surface': '#DFF6EB',
+        'dark-on-surface-variant': '#B5CCC1',
+        'dark-outline': '#80968C',
+        'dark-outline-variant': '#374B43',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-screen p-gutter-md justify-between">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_with_heart</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">FoodGuard AI</span>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main Navigation">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../scanner/FoodScanner.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_scanner</span>
+          <span>Food Scanner</span>
+        </a>
+        <a href="../shelf-life/ShelfLifePrediction.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+          <span>Shelf-Life Prediction</span>
+        </a>
+        <a href="../inventory/FoodInventory.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>My Food Inventory</span>
+        </a>
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>AI Assistant</span>
+        </a>
+        <a href="../notifications/Notifications.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span>Notifications</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-amber-accent text-on-amber-accent font-label text-label-sm tabular-nums">4</span>
+        </a>
+        <a href="../analytics/AnalyticsReports.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../settings/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <a href="../settings/ProfileSettings.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9odnXNT3b2KAliVwHOG6GUF-D0xLlpcjN9pgEvYInlgHqFY8-vbrwyzN0c--hqWqE0aMzlgo61bvpFqHe3PwIVteTZv4COYdF0d2u974Pd_7xG3AvFWEHMKMUb29jEWZeKTzEAlf_Ks5ySODLm2UIFFyRD82VcmYBEx2HEqOWAn7UZnl7fjhNC_R29ARdV5xmgLcsZcUBi5Bq0pKKpuC_Mtr5MhGhgYWmS4_hP1iKWH0g2Lc" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="fb81628f0a6fc457===../../images/avatar_user.jpg">
+      <div class="min-w-0">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Maya Lin</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Household Kitchen</p>
+      </div>
+    </a>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+    <header class="lg:hidden sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md h-16 flex items-center justify-between">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_with_heart</span>
+        </div>
+        <span class="font-headline text-headline-sm text-light-on-surface">FoodGuard AI</span>
+      </a>
+      <a href="../dashboard/Dashboard.html" class="px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Dashboard</a>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">AI Food Freshness Scanner</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Upload a food photo and storage details for an illustrative freshness &amp; shelf-life estimate.</p>
+        </div>
+        <span class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm self-start">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">science</span>
+          Demo AI Model (Illustrative)
+        </span>
+      </div>
+
+      <!-- Safety Disclaimer -->
+      <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-sm p-gutter-md rounded-md bg-light-primary-container text-light-on-primary-container border border-light-outline-variant">
+        <span class="material-symbols-outlined text-light-primary text-[20px] mt-0.5" aria-hidden="true">info</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md"><strong>Important:</strong> Predictions shown here are illustrative estimates, not guaranteed safety certifications. An image alone cannot confirm food is safe to eat—always check odor, texture, and official food safety guidance.</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+        <!-- Left: Upload & Form -->
+        <section class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">1. Upload &amp; Food Details</h2>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="loadSample(&#39;spinach&#39;)" class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm hover:border-light-primary">Spinach</button>
+              <button type="button" onclick="loadSample(&#39;rice&#39;)" class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm hover:border-light-primary">Cooked Rice</button>
+              <button type="button" onclick="loadSample(&#39;strawberries&#39;)" class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm hover:border-light-primary">Strawberries</button>
+            </div>
+          </div>
+
+          <!-- Drag & Drop / Preview Area -->
+          <div id="dropZone" class="border-2 border-dashed border-light-outline-variant rounded-lg p-gutter-md bg-light-surface-container-low flex flex-col items-center justify-center text-center gap-gutter-sm">
+            <img id="previewImg" src="https://lh3.googleusercontent.com/aida/ALJJyrDuO68_CHzNelpIUG_JJeHxIuv578snuDWAvGQ8liYIJH3oELOiDKSj354f74nE7i9gQuQgHt2wN-O31f9QfNLLcj7giYZxUMyGydI1nX3znw_UPUzJ7hoOenfLjrOEa_he_UsJCo5lkEel8cttWzVExOdPI27eXRgOYZG4yCSEA1YJ3YAeepQC7FMZFWeHqYRl6MJl187_zNCmE5OdwUMyGEwoVUh9chO6SJneeIypkewwsWeX" alt="Selected food preview" class="w-full h-48 object-cover rounded-md" data-stitch-original-src="747fb0dcb58e7f67===../../images/food_spinach.jpg">
+            <div class="flex flex-wrap items-center justify-center gap-gutter-sm">
+              <label class="cursor-pointer inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">upload_file</span>
+                <span>Upload Image</span>
+                <input id="fileInput" type="file" accept="image/*" class="hidden">
+              </label>
+              <label class="cursor-pointer inline-flex items-center gap-gutter-xs px-3 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface hover:border-light-primary">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_camera</span>
+                <span>Use Camera</span>
+                <input id="cameraInput" type="file" accept="image/*" capture="environment" class="hidden">
+              </label>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant">Drag and drop an image or pick a quick demo sample above.</p>
+          </div>
+
+          <form id="scanForm" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label class="flex flex-col gap-1 sm:col-span-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Food Name</span>
+              <input id="foodName" type="text" required value="Fresh Baby Spinach" class="w-full px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Food Category</span>
+              <select id="foodCategory" class="w-full px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Leafy Greens &amp; Vegetables">Leafy Greens &amp; Vegetables</option>
+                <option value="Berries &amp; Fruits">Berries &amp; Fruits</option>
+                <option value="Cooked Grains &amp; Leftovers">Cooked Grains &amp; Leftovers</option>
+                <option value="Dairy &amp; Eggs">Dairy &amp; Eggs</option>
+                <option value="Meat &amp; Seafood">Meat &amp; Seafood</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Date of Purchase</span>
+              <input id="purchaseDate" type="date" required value="2026-12-19" class="w-full px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+            </label>
+
+            <label class="flex flex-col gap-1 sm:col-span-2">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Storage Condition</span>
+              <select id="storageCond" class="w-full px-3 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-body-md focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+                <option value="Refrigerator (Crisper Drawer, 2–4°C)">Refrigerator (Crisper Drawer, 2–4°C)</option>
+                <option value="Refrigerator (Middle Shelf, 4°C)">Refrigerator (Middle Shelf, 4°C)</option>
+                <option value="Freezer (-18°C)">Freezer (-18°C)</option>
+                <option value="Room Temperature (20–24°C)">Room Temperature (20–24°C)</option>
+              </select>
+            </label>
+
+            <button type="submit" id="analyzeBtn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="sm:col-span-2 inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 active:scale-95 transition-all">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze Food</span>
+            </button>
+          </form>
+        </section>
+
+        <!-- Right: Analysis Result Interface -->
+        <section class="lg:col-span-6 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">2. Illustrative Freshness Result</h2>
+            <span id="confidenceBadge" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">Confidence: 91% (Demo)</span>
+          </div>
+
+          <!-- Loading Skeleton -->
+          <div id="scanLoading" hidden class="flex flex-col gap-gutter-md py-gutter-lg">
+            <div class="flex items-center gap-gutter-sm text-light-primary">
+              <span class="material-symbols-outlined animate-spin text-[24px]" aria-hidden="true">progress_activity</span>
+              <span class="font-title text-title-md">Estimating freshness &amp; shelf life...</span>
+            </div>
+            <div class="h-16 rounded-md bg-light-surface-container animate-pulse"></div>
+            <div class="h-24 rounded-md bg-light-surface-container animate-pulse"></div>
+            <div class="h-24 rounded-md bg-light-surface-container animate-pulse"></div>
+          </div>
+
+          <!-- Result Content -->
+          <div id="scanResult" class="flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm p-gutter-md rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+              <div>
+                <p id="resName" data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Fresh Baby Spinach</p>
+                <p id="resCat" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Leafy Greens &amp; Vegetables</p>
+              </div>
+              <span id="resBadge" class="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-status-fresh-bg text-on-status-fresh-bg font-label text-label-lg">
+                <span id="resBadgeIcon" class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                <span id="resStatusText">Fresh</span>
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Estimated Remaining Shelf Life</p>
+                <p id="resShelfLife" class="font-headline text-headline-md text-light-primary tabular-nums mt-1">4–5 Days</p>
+              </div>
+              <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant">
+                <p class="font-label text-label-sm text-light-on-surface-variant">Model Confidence (Illustrative)</p>
+                <p id="resConf" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">91%</p>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-light-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-amber-accent text-[18px]" aria-hidden="true">visibility</span>
+                Potential Spoilage Warning Signs
+              </h3>
+              <p id="resWarnings" class="font-body text-body-md text-light-on-surface-variant">Watch for dark wet spots, wilting stems, slimy residue on leaves, or a sour/earthy odor. Discard affected portions or the entire batch if slime is widespread.</p>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-surface border border-light-outline-variant flex flex-col gap-1">
+              <h3 class="font-title text-title-md text-light-on-surface flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">ac_unit</span>
+                Storage Recommendations
+              </h3>
+              <p id="resStorage" class="font-body text-body-md text-light-on-surface-variant">Line a breathable container with a dry paper towel to absorb excess moisture and store in the crisper drawer at 1–4°C. Wash right before eating, not before storage.</p>
+            </div>
+
+            <div class="p-gutter-md rounded-md bg-light-primary-container text-light-on-primary-container flex flex-col gap-1">
+              <h3 class="font-title text-title-md flex items-center gap-1.5">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+                Food Safety Tip
+              </h3>
+              <p id="resSafety" class="font-body text-body-md">Visual scans cannot detect invisible pathogens like E. coli or Salmonella. Always rinse raw greens under running water and follow USDA/FDA storage guidelines.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script data-stitch-original-script="747fb0dcb58e7f67===../../images/food_spinach.jpg|||4765625123969f19===../../images/food_rice.jpg|||f9f5a082f2ff5ca5===../../images/food_strawberries.jpg">
+    const samples = {
+      spinach: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrDuO68_CHzNelpIUG_JJeHxIuv578snuDWAvGQ8liYIJH3oELOiDKSj354f74nE7i9gQuQgHt2wN-O31f9QfNLLcj7giYZxUMyGydI1nX3znw_UPUzJ7hoOenfLjrOEa_he_UsJCo5lkEel8cttWzVExOdPI27eXRgOYZG4yCSEA1YJ3YAeepQC7FMZFWeHqYRl6MJl187_zNCmE5OdwUMyGEwoVUh9chO6SJneeIypkewwsWeX',
+        name: 'Fresh Baby Spinach',
+        cat: 'Leafy Greens & Vegetables',
+        status: 'Fresh',
+        badgeClass: 'bg-status-fresh-bg text-on-status-fresh-bg',
+        icon: 'check_circle',
+        shelf: '4–5 Days',
+        conf: '91%',
+        warnings: 'Watch for dark wet spots, wilting stems, slimy residue on leaves, or a sour odor.',
+        storage: 'Line a breathable container with a dry paper towel and keep in the crisper drawer at 1–4°C.',
+        safety: 'Visual scans cannot detect invisible pathogens. Always rinse greens under running water before use.'
+      },
+      rice: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAXcVlaqCdrrz6R2p8WG5xU65s3-6zXJ80DruSJX1Qe0reGjwp7va0Vef3upiRXKTWgyRtFnGNraQFgpL0Eurfevn4mznr82nsMDgmPjoH4IzWlRgg7DkAqMyuv4PUE1_UgbDjZx_HGyF5XzyrYExrmauoT-sqUFDLzycrhxP1-Z9xABNNh2X2uU5djPzsyKPiw0wqpd4IEI0iaxaMqKVkARQZBOmGPcoOeMxo-k93ArMs',
+        name: 'Cooked Jasmine Rice',
+        cat: 'Cooked Grains & Leftovers',
+        status: 'Use Soon / Needs Attention',
+        badgeClass: 'bg-status-warning-bg text-on-status-warning-bg',
+        icon: 'schedule',
+        shelf: '1 Day',
+        conf: '84%',
+        warnings: 'Check for sour smell, sticky/stringy texture, or visible discoloration. Do not eat if left at room temp > 2 hours.',
+        storage: 'Keep sealed in a shallow container at 4°C or below, or freeze in portions for up to 1 month.',
+        safety: 'Cooked rice can harbor Bacillus cereus spores if cooled slowly. Reheat to 74°C (165°F) once and discard leftovers if uncertain.'
+      },
+      strawberries: {
+        img: 'https://lh3.googleusercontent.com/aida/ALJJyrAMqCZ4n1nOEHAoFRxXBEKUSmqOmWLIS2ZJiT0bV77TRrT-zLsOrZvmbb0PHMnYktLxp9SICEmCCFxccGh4tg6DrF3kBWOlHOyLbxRXs_kT2zfeZtp3Mjomux-vUVsW9Fo598ST__zT_L9ynwb5lFzGSN-ORIP3MNLkWRUXJ2CXlDCceEPBa7ORMqJBDR2gKO_yao-tW2jyqx6NiH0PN6Gryyw_mpJX_JSnlS22gf_f1Rgpka-5qPgzg01T',
+        name: 'Fresh Strawberries',
+        cat: 'Berries & Fruits',
+        status: 'High Risk / Do Not Consume',
+        badgeClass: 'bg-status-risk-bg text-on-status-risk-bg',
+        icon: 'warning',
+        shelf: '< 12 Hours',
+        conf: '88%',
+        warnings: 'Soft mushy spots, leaking juice, white/gray fuzzy mold, or fermented smell indicate spoilage.',
+        storage: 'Discard moldy berries immediately. Keep unwashed dry berries in a ventilated container at 2–4°C.',
+        safety: 'When mold is present on soft berries, spores spread below the surface. Do not consume questionable berries.'
+      }
+    };
+
+    function applyResult(data) {
+      document.getElementById('resName').textContent = data.name;
+      document.getElementById('resCat').textContent = data.cat;
+      document.getElementById('resStatusText').textContent = data.status;
+      document.getElementById('resBadgeIcon').textContent = data.icon;
+      document.getElementById('resBadge').className = 'inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full font-label text-label-lg ' + data.badgeClass;
+      document.getElementById('resShelfLife').textContent = data.shelf;
+      document.getElementById('resConf').textContent = data.conf;
+      document.getElementById('confidenceBadge').textContent = 'Confidence: ' + data.conf + ' (Demo)';
+      document.getElementById('resWarnings').textContent = data.warnings;
+      document.getElementById('resStorage').textContent = data.storage;
+      document.getElementById('resSafety').textContent = data.safety;
+    }
+
+    function loadSample(key) {
+      const s = samples[key];
+      if (!s) return;
+      document.getElementById('previewImg').src = s.img;
+      document.getElementById('foodName').value = s.name;
+      applyResult(s);
+    }
+
+    function handleImageUpload(input) {
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = (e) => { document.getElementById('previewImg').src = e.target.result; };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+    document.getElementById('fileInput').addEventListener('change', (e) => handleImageUpload(e.target));
+    document.getElementById('cameraInput').addEventListener('change', (e) => handleImageUpload(e.target));
+
+    document.getElementById('scanForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const loading = document.getElementById('scanLoading');
+      const result = document.getElementById('scanResult');
+      result.setAttribute('hidden', '');
+      loading.removeAttribute('hidden');
+      setTimeout(() => {
+        loading.setAttribute('hidden', '');
+        result.removeAttribute('hidden');
+        document.getElementById('resName').textContent = document.getElementById('foodName').value.trim() || 'Scanned Food Item';
+        document.getElementById('resCat').textContent = document.getElementById('foodCategory').value;
+      }, 600);
+    });
+  </script>
+
+
+</body></html>

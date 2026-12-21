@@ -1,0 +1,6 @@
+{
+  "name": "FoodGuard AI",
+  "description": "Smart food safety, freshness scanning, shelf-life prediction, inventory tracking, and waste analytics powered by AI.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

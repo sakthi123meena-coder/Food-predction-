@@ -1,0 +1,299 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Alerts &amp; Notifications — FoodGuard AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6c3760af1c421efd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#15803D',
+        'fresh-mint': '#DCFCE7',
+        'amber-accent': '#F59E0B',
+        'on-amber-accent': '#2A1700',
+        'dark-text': '#172B24',
+        'status-fresh': '#15803D',
+        'on-status-fresh': '#FFFFFF',
+        'status-fresh-bg': '#DCFCE7',
+        'on-status-fresh-bg': '#00210A',
+        'status-warning': '#A76A00',
+        'on-status-warning': '#070707',
+        'status-warning-bg': '#FFEEDE',
+        'on-status-warning-bg': '#2A1700',
+        'status-risk': '#BA1A1A',
+        'on-status-risk': '#FFFFFF',
+        'status-risk-bg': '#FFDAD6',
+        'on-status-risk-bg': '#410002',
+        'light-primary': '#15803D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCFCE7',
+        'light-on-primary-container': '#00210A',
+        'light-secondary': '#314D3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#CAEAD6',
+        'light-on-secondary-container': '#042014',
+        'light-surface': '#F9FEF4',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4FFF6',
+        'light-surface-container': '#EDF2E9',
+        'light-surface-container-high': '#E8F4E5',
+        'light-on-surface': '#172B24',
+        'light-on-surface-variant': '#3F493F',
+        'light-outline': '#6F7A6E',
+        'light-outline-variant': '#DAE6D7',
+        'dark-primary': '#79DB8D',
+        'dark-on-primary': '#003916',
+        'dark-primary-container': '#005323',
+        'dark-on-primary-container': '#95F8A7',
+        'dark-secondary': '#AFCEBA',
+        'dark-on-secondary': '#1B3628',
+        'dark-secondary-container': '#314D3E',
+        'dark-on-secondary-container': '#CAEAD6',
+        'dark-surface': '#0B1F19',
+        'dark-surface-container-lowest': '#071511',
+        'dark-surface-container-low': '#141E15',
+        'dark-surface-container': '#182620',
+        'dark-surface-container-high': '#20342D',
+        'dark-on-surface': '#DFF6EB',
+        'dark-on-surface-variant': '#B5CCC1',
+        'dark-outline': '#80968C',
+        'dark-outline-variant': '#374B43',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body min-h-screen flex">
+
+  <!-- Desktop Sidebar -->
+  <aside class="hidden lg:flex lg:flex-col w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant min-h-screen p-gutter-md justify-between">
+    <div class="flex flex-col gap-gutter-lg">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+        <div class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield_with_heart</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">FoodGuard AI</span>
+      </a>
+
+      <nav class="flex flex-col gap-gutter-xs" aria-label="Main Navigation">
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span>Dashboard</span>
+        </a>
+        <a href="../scanner/FoodScanner.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">qr_code_scanner</span>
+          <span>Food Scanner</span>
+        </a>
+        <a href="../shelf-life/ShelfLifePrediction.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+          <span>Shelf-Life Prediction</span>
+        </a>
+        <a href="../inventory/FoodInventory.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">inventory_2</span>
+          <span>My Food Inventory</span>
+        </a>
+        <a href="../dashboard/Dashboard.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">smart_toy</span>
+          <span>AI Assistant</span>
+        </a>
+        <a href="../notifications/Notifications.html" class="flex items-center justify-between gap-gutter-sm px-3 py-2.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg">
+          <span class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span>Notifications</span>
+          </span>
+          <span class="inline-flex items-center justify-center min-w-6 h-5 px-1.5 rounded-full bg-amber-accent text-on-amber-accent font-label text-label-sm tabular-nums">4</span>
+        </a>
+        <a href="../analytics/AnalyticsReports.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bar_chart</span>
+          <span>Analytics</span>
+        </a>
+        <a href="../settings/ProfileSettings.html" class="flex items-center gap-gutter-sm px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label text-label-lg transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <a href="../settings/ProfileSettings.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-light-primary transition-colors">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9odnXNT3b2KAliVwHOG6GUF-D0xLlpcjN9pgEvYInlgHqFY8-vbrwyzN0c--hqWqE0aMzlgo61bvpFqHe3PwIVteTZv4COYdF0d2u974Pd_7xG3AvFWEHMKMUb29jEWZeKTzEAlf_Ks5ySODLm2UIFFyRD82VcmYBEx2HEqOWAn7UZnl7fjhNC_R29ARdV5xmgLcsZcUBi5Bq0pKKpuC_Mtr5MhGhgYWmS4_hP1iKWH0g2Lc" alt="Maya Lin" class="w-9 h-9 rounded-full object-cover" data-stitch-original-src="fb81628f0a6fc457===../../images/avatar_user.jpg">
+      <div class="min-w-0">
+        <p data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Maya Lin</p>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Household Kitchen</p>
+      </div>
+    </a>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="flex-1 flex flex-col min-w-0 min-h-screen">
+    <header class="lg:hidden sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md h-16 flex items-center justify-between">
+      <a href="../landing/LandingPage.html" class="flex items-center gap-gutter-sm">
+        <div class="w-8 h-8 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield_with_heart</span>
+        </div>
+        <span class="font-headline text-headline-sm text-light-on-surface">FoodGuard AI</span>
+      </a>
+      <a href="../dashboard/Dashboard.html" class="px-3 py-1.5 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Dashboard</a>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-gutter-md sm:px-gutter-lg lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div>
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Smart Alerts &amp; Notifications</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Stay ahead of expiring ingredients, storage reminders, and safety warnings.</p>
+        </div>
+        <button type="button" onclick="markAllRead()" class="px-gutter-md py-2 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg hover:bg-light-secondary-container self-start">
+          Mark all as read
+        </button>
+      </div>
+
+      <div id="alertList" class="flex flex-col gap-gutter-md">
+        <!-- High Risk Safety Warning -->
+        <article class="alert-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-status-risk-bg text-on-status-risk-bg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">warning</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-status-risk-bg text-on-status-risk-bg font-label text-label-sm">Safety Warning</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">12 mins ago</span>
+              </div>
+              <h2 class="font-title text-title-md text-light-on-surface mt-1">Fresh Strawberries — High Spoilage Risk</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Estimated shelf-life window ended Dec 20. Inspect carefully for mold or soft spots and discard if uncertain.</p>
+            </div>
+          </div>
+          <a href="../inventory/FoodInventory.html" class="px-3 py-1.5 rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0">Inspect</a>
+        </article>
+
+        <!-- Approaching Expiry -->
+        <article class="alert-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-status-warning-bg text-on-status-warning-bg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">schedule</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-status-warning-bg text-on-status-warning-bg font-label text-label-sm">Approaching Expiry</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">1 hr ago</span>
+              </div>
+              <h2 class="font-title text-title-md text-light-on-surface mt-1">Cooked Jasmine Rice — Use Today</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Stored in refrigerator since Dec 19. Reheat thoroughly to 74°C (165°F) or discard after today.</p>
+            </div>
+          </div>
+          <a href="../inventory/FoodInventory.html" class="px-3 py-1.5 rounded-md bg-light-surface-container text-light-on-surface font-label text-label-sm shrink-0">View Item</a>
+        </article>
+
+        <!-- Storage Reminder -->
+        <article class="alert-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">ac_unit</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Storage Reminder</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">3 hrs ago</span>
+              </div>
+              <h2 class="font-title text-title-md text-light-on-surface mt-1">Keep Baby Spinach in Crisper Drawer</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Tip: Place a dry paper towel inside the container to absorb condensation and extend freshness.</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Inventory Update -->
+        <article class="alert-item bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-md shadow-sm flex items-start justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-md">
+            <div class="w-10 h-10 rounded-full bg-status-fresh-bg text-on-status-fresh-bg flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-status-fresh-bg text-on-status-fresh-bg font-label text-label-sm">Inventory Update</span>
+                <span class="font-mono text-mono-md text-light-on-surface-variant">Yesterday</span>
+              </div>
+              <h2 class="font-title text-title-md text-light-on-surface mt-1">Halved Avocado Added to Inventory</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant">Estimated 2 days remaining when wrapped tightly with lemon juice in the fridge.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function markAllRead() {
+      document.querySelectorAll('.alert-item').forEach(el => {
+        el.classList.add('opacity-70');
+      });
+    }
+  </script>
+
+
+</body></html>

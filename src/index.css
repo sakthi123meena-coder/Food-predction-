@@ -1,0 +1,123 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Brand & Accent */
+  --color-forest-green: #15803D;
+  --color-fresh-mint: #DCFCE7;
+  --color-amber-accent: #F59E0B;
+  --color-on-amber-accent: #2A1700;
+  --color-dark-text: #172B24;
+
+  /* Semantic Status */
+  --color-status-fresh: #15803D;
+  --color-on-status-fresh: #FFFFFF;
+  --color-status-fresh-bg: #DCFCE7;
+  --color-on-status-fresh-bg: #00210A;
+  --color-status-warning: #A76A00;
+  --color-on-status-warning: #070707;
+  --color-status-warning-bg: #FFEEDE;
+  --color-on-status-warning-bg: #2A1700;
+  --color-status-risk: #BA1A1A;
+  --color-on-status-risk: #FFFFFF;
+  --color-status-risk-bg: #FFDAD6;
+  --color-on-status-risk-bg: #410002;
+
+  /* Light Surfaces & Typography */
+  --color-light-primary: #15803D;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #DCFCE7;
+  --color-light-on-primary-container: #00210A;
+  --color-light-secondary: #314D3E;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #CAEAD6;
+  --color-light-on-secondary-container: #042014;
+  --color-light-surface: #F9FEF4;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F4FFF6;
+  --color-light-surface-container: #EDF2E9;
+  --color-light-surface-container-high: #E8F4E5;
+  --color-light-on-surface: #172B24;
+  --color-light-on-surface-variant: #3F493F;
+  --color-light-outline: #6F7A6E;
+  --color-light-outline-variant: #DAE6D7;
+
+  /* Dark Surfaces & Typography */
+  --color-dark-primary: #79DB8D;
+  --color-dark-on-primary: #003916;
+  --color-dark-primary-container: #005323;
+  --color-dark-on-primary-container: #95F8A7;
+  --color-dark-secondary: #AFCEBA;
+  --color-dark-on-secondary: #1B3628;
+  --color-dark-secondary-container: #314D3E;
+  --color-dark-on-secondary-container: #CAEAD6;
+  --color-dark-surface: #0B1F19;
+  --color-dark-surface-container-lowest: #071511;
+  --color-dark-surface-container-low: #141E15;
+  --color-dark-surface-container: #182620;
+  --color-dark-surface-container-high: #20342D;
+  --color-dark-on-surface: #DFF6EB;
+  --color-dark-on-surface-variant: #B5CCC1;
+  --color-dark-outline: #80968C;
+  --color-dark-outline-variant: #374B43;
+
+  /* Fonts */
+  --font-display: "Poppins", sans-serif;
+  --font-headline: "Poppins", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "Red Hat Mono", monospace;
+
+  /* Spacing aliases matching design */
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section: 48px;
+  --spacing-page-margin: 24px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  html.dark,
+  html.dark body {
+    background-color: var(--color-dark-surface);
+    color: var(--color-dark-on-surface);
+  }
+
+  html.high-contrast,
+  html.high-contrast body {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  button,
+  a,
+  select,
+  input,
+  textarea {
+    &:focus-visible {
+      outline: 2px solid var(--color-light-primary);
+      outline-offset: 2px;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
